@@ -121,7 +121,7 @@ public class Estudiante extends Persona {
             for (int c = 0; c < MAX_MATERIAS; c++) {
                 if (notas[f][c] != null && notas[f][c] < NOTA_APROBATORIA) {
                     reprobadas.agregar("Semestre " + (f + 1) + " - " + codigos[f][c]
-                            + ": " + String.format(Locale.US, "%.1f", notas[f][c]));
+                            + ": " + notas[f][c]);
                 }
             }
         }

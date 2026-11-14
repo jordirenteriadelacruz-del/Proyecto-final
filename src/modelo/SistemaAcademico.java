@@ -3,6 +3,7 @@ package modelo;
 import estructuras.GrafoEdificios;
 import estructuras.Pila;
 import excepciones.*;
+import estructuras.Cola;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -28,6 +29,7 @@ public class SistemaAcademico {
 
     private final Pila<Operacion> pilaDeshacer = new Pila<>();
     private final Pila<Operacion> pilaRehacer = new Pila<>();
+    private final NavegadorReportes navegador = new NavegadorReportes();   // <-- CAMBIO 1
 
     // ===================== ESTUDIANTES =====================
 
@@ -202,6 +204,57 @@ public class SistemaAcademico {
     }
 
     public GrafoEdificios getGrafo() { return grafo; }
+
+    // ===================== REPORTES =====================   <-- CAMBIO 2
+
+    /** Genera el reporte completo y lo registra en el navegador. */
+    public String verReporteAcademico(String idEstudiante) throws EstudianteNoEncontradoException {
+        Estudiante e = buscarEstudiante(idEstudiante);
+        String reporte = ReporteAcademico.generarCompleto(e);
+        navegador.visitar(reporte);
+        return reporte;
+    }
+
+    /** Genera el reporte de reprobadas y lo registra en el navegador. */
+    public String verReporteReprobadas(String idEstudiante) throws EstudianteNoEncontradoException {
+        Estudiante e = buscarEstudiante(idEstudiante);
+        String reporte = ReporteAcademico.generarReprobadas(e);
+        navegador.visitar(reporte);
+        return reporte;
+    }
+
+    public NavegadorReportes getNavegador() { return navegador; }
+
+        // ===================== PROCESAMIENTO POR LOTES =====================
+
+    /**
+     * Procesa la cola de solicitudes en orden (FIFO), intentando inscribir a cada estudiante.
+     * Cada fallo se atiende y se anota con su motivo, sin detener el resto del lote.
+     */
+    public ResumenBatch procesarBatch(Cola<SolicitudInscripcion> cola) {
+        ResumenBatch resumen = new ResumenBatch();
+        int total = cola.getTamano();
+        int numero = 0;
+
+        while (!cola.estaVacia()) {
+            SolicitudInscripcion s = cola.desencolar();
+            numero++;
+            String prefijo = "[" + numero + "/" + total + "] " + s.getIdEstudiante()
+                    + " -> " + s.getCodigoMateria() + " -> ";
+            try {
+                ResultadoInscripcion r = inscribir(s.getIdEstudiante(), s.getCodigoMateria());
+                if (r == ResultadoInscripcion.INSCRITO) {
+                    resumen.registrarExitosa(prefijo + "Exitosa");
+                } else {
+                    resumen.registrarEnEspera(prefijo + "En espera (materia llena)");
+                }
+            } catch (EstudianteNoEncontradoException | MateriaNoEncontradaException
+                     | PreRequisitoNoAprobadoException | IllegalArgumentException e) {
+                resumen.registrarFallida(prefijo + "Fallida: " + e.getMessage());
+            }
+        }
+        return resumen;
+    }
 
     // ===================== DESHACER / REHACER =====================
 

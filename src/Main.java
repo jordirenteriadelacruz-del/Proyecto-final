@@ -1,27 +1,29 @@
-import excepciones.PilaRehacerVaciaException;
+import estructuras.Cola;
+import excepciones.ArchivoInvalidoException;
+import modelo.ResumenBatch;
 import modelo.SistemaAcademico;
+import modelo.SolicitudInscripcion;
+import util.LectorCSV;
 
 public class Main {
     public static void main(String[] args) throws Exception {
         SistemaAcademico s = new SistemaAcademico();
-        s.registrarEstudiante("1", "Juan Perez", "j@u.edu", 1);
-        s.registrarEstudiante("2", "Maria Lopez", "m@u.edu", 1);
-        s.registrarEstudiante("3", "Carlos Ruiz", "c@u.edu", 1);
+        s.registrarEstudiante("2024001", "Juan Perez", "juan@u.edu", 1);
+        s.registrarEstudiante("2024002", "Maria Lopez", "maria@u.edu", 1);
+        s.registrarEstudiante("2024003", "Carlos Ruiz", "carlos@u.edu", 1);
+        s.registrarEstudiante("2024004", "Laura Diaz", "laura@u.edu", 2);
+
         s.crearMateria("CALC101", "Calculo I", 2, 4);
+        s.crearMateria("CALC102", "Calculo II", 5, 4).agregarPrerequisito("CALC101");
+        s.registrarNota("2024004", 1, "CALC101", 4.0);   // Laura ya aprobó Cálculo I
 
-        System.out.println(s.inscribir("1", "CALC101"));   // INSCRITO
-        System.out.println(s.inscribir("2", "CALC101"));   // INSCRITO
-        System.out.println(s.inscribir("3", "CALC101"));   // EN_ESPERA
-        s.buscarMateria("CALC101").mostrarColaEspera();
-
-        System.out.println(s.cancelarInscripcion("1", "CALC101"));
-        System.out.println(s.deshacer());
-        s.buscarMateria("CALC101").mostrarColaEspera();
-        System.out.println(s.rehacer());
         try {
-            s.rehacer();
-        } catch (PilaRehacerVaciaException e) {
-            System.out.println("Error: " + e.getMessage());
+            Cola<SolicitudInscripcion> cola = LectorCSV.leer("datos/inscripciones.csv");
+            System.out.println("Se encolaron " + cola.getTamano() + " solicitudes.");
+            ResumenBatch resumen = s.procesarBatch(cola);
+            resumen.mostrar();
+        } catch (ArchivoInvalidoException e) {
+            System.out.println("Error: ArchivoInvalidoException - " + e.getMessage());
         }
     }
 }
