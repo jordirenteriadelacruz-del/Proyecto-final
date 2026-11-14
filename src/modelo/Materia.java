@@ -133,6 +133,36 @@ public class Materia {
         System.out.println("Total en espera: " + colaEspera.getTamano());
     }
 
+        /**
+     * Libera el cupo de un estudiante inscrito y, si hay cola de espera,
+     * se lo asigna automáticamente al primero.
+     *
+     * @return el estudiante promovido desde la cola, o null si no había nadie esperando
+     */
+    public Estudiante liberarCupo(Estudiante estudiante) {
+        if (!inscritos.eliminar(estudiante)) {
+            return null;   // no estaba inscrito
+        }
+        try {
+            Estudiante siguiente = sacarSiguienteEnEspera();
+            inscritos.agregar(siguiente);
+            return siguiente;
+        } catch (ColaDeEsperaVaciaException e) {
+            return null;   // caso normal: nadie esperaba, el cupo queda libre
+        }
+    }
+
+    /** Deshace una promoción: el estudiante sale de inscritos y vuelve al FRENTE de la cola. */
+    public void revertirPromocion(Estudiante promovido) {
+        inscritos.eliminar(promovido);
+        colaEspera.encolarAlFrente(promovido);
+    }
+
+    /** Saca al estudiante de la cola de espera (sin inscribirlo). */
+    public boolean retirarDeEspera(Estudiante estudiante) {
+        return colaEspera.eliminar(estudiante);
+    }
+
     // ------------------- HORARIO -------------------
 
     public boolean tieneHorario() { return aula != null; }

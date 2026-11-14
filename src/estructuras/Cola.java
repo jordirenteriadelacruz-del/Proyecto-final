@@ -65,6 +65,40 @@ public class Cola<T> implements Iterable<T> {
 
     public int getTamano() { return tamano; }
 
+    /** Agrega un elemento al FRENTE de la cola (para devolver a quien fue promovido). */
+    public void encolarAlFrente(T dato) {
+        Nodo<T> nuevo = new Nodo<>(dato);
+        nuevo.setSiguiente(frente);
+        frente = nuevo;
+        if (fin == null) {
+            fin = nuevo;   // la cola estaba vacía
+        }
+        tamano++;
+    }
+
+    /** Elimina la primera aparición del dato. Devuelve true si lo encontró. */
+    public boolean eliminar(T dato) {
+        Nodo<T> actual = frente;
+        Nodo<T> anterior = null;
+        while (actual != null) {
+            if (actual.getDato().equals(dato)) {
+                if (anterior == null) {
+                    frente = actual.getSiguiente();
+                } else {
+                    anterior.setSiguiente(actual.getSiguiente());
+                }
+                if (actual == fin) {
+                    fin = anterior;
+                }
+                tamano--;
+                return true;
+            }
+            anterior = actual;
+            actual = actual.getSiguiente();
+        }
+        return false;
+    }
+
     /** Recorre la cola desde el frente hasta el final. */
     @Override
     public Iterator<T> iterator() {
