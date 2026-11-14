@@ -190,6 +190,21 @@ public class SistemaAcademico {
         return mensaje;
     }
 
+        /** Libera el horario de una materia (deshacible). */
+    public String liberarHorario(String codigoMateria)
+            throws MateriaNoEncontradaException, HorarioConflictivoException {
+        Materia m = buscarMateria(codigoMateria);
+        if (!m.tieneHorario()) {
+            throw new IllegalStateException(m.getCodigo() + " no tiene horario asignado");
+        }
+        OperacionCambiarHorario op = new OperacionCambiarHorario(m,
+                m.getAula(), m.getDia(), m.getHora(), m.getDuracion(),
+                null, 0, 0, 0);
+        String mensaje = op.ejecutar();
+        registrarOperacion(op);
+        return mensaje;
+    }
+
     // ===================== FACULTADES Y EDIFICIOS =====================
 
     public void agregarFacultad(String codigo, String nombre) {

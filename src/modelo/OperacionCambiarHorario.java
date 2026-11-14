@@ -29,13 +29,16 @@ public class OperacionCambiarHorario extends Operacion {
         this.durNueva = durNueva;
     }
 
-    @Override
+       @Override
     public String ejecutar() throws HorarioConflictivoException {
         mover(aulaAnterior, diaAnt, horaAnt, durAnt, aulaNueva, diaNuevo, horaNueva, durNueva);
+        if (aulaNueva == null) {
+            return "Horario liberado: " + materia.getCodigo() + " queda sin horario";
+        }
         return "Horario de " + materia.getCodigo() + " ahora: " + aulaNueva.getNombre() + ", "
                 + MatrizHorario.getNombreDia(diaNuevo) + " " + horaNueva + ":00 (" + durNueva + " h)";
     }
-
+    
     @Override
     public String deshacer() throws HorarioConflictivoException {
         mover(aulaNueva, diaNuevo, horaNueva, durNueva, aulaAnterior, diaAnt, horaAnt, durAnt);
