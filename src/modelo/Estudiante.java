@@ -15,7 +15,7 @@ public class Estudiante extends Persona {
     private int semestre;
     private final Double[][] notas = new Double[MAX_SEMESTRES][MAX_MATERIAS];       // null = sin nota
     private final String[][] codigos = new String[MAX_SEMESTRES][MAX_MATERIAS];     // código de cada nota
-    private final ListaEnlazada<String> historialMaterias = new ListaEnlazada<>(); // materias cursadas
+    private final ListaEnlazada historialMaterias = new ListaEnlazada();            // códigos (String) de materias cursadas
 
     public Estudiante(String id, String nombre, String email, int semestre) {
         super(id, nombre, email);
@@ -35,7 +35,8 @@ public class Estudiante extends Persona {
         this.semestre = semestre;
     }
 
-    public ListaEnlazada<String> getHistorialMaterias() { return historialMaterias; }
+    /** Lista enlazada con los códigos (String) de las materias cursadas. */
+    public ListaEnlazada getHistorialMaterias() { return historialMaterias; }
 
     // ---------------------- NOTAS ----------------------
 
@@ -114,9 +115,9 @@ public class Estudiante extends Persona {
         return cantidad == 0 ? 0.0 : suma / cantidad;
     }
 
-    /** Lista de materias reprobadas (nota menor a 3.0), con su semestre. */
-    public ListaEnlazada<String> materiasReprobadas() {
-        ListaEnlazada<String> reprobadas = new ListaEnlazada<>();
+    /** Lista de materias reprobadas (nota menor a 3.0). Cada elemento es un texto (String). */
+    public ListaEnlazada materiasReprobadas() {
+        ListaEnlazada reprobadas = new ListaEnlazada();
         for (int f = 0; f < MAX_SEMESTRES; f++) {
             for (int c = 0; c < MAX_MATERIAS; c++) {
                 if (notas[f][c] != null && notas[f][c] < NOTA_APROBATORIA) {

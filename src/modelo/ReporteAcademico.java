@@ -48,12 +48,13 @@ public final class ReporteAcademico {
         sb.append("--- MATERIAS REPROBADAS ---\n");
         sb.append("Estudiante: ").append(e.getNombre()).append(" (ID: ").append(e.getId()).append(")\n");
 
-        ListaEnlazada<String> reprobadas = e.materiasReprobadas();
+        ListaEnlazada reprobadas = e.materiasReprobadas();
         if (reprobadas.estaVacia()) {
             sb.append("No tiene materias reprobadas.");
         } else {
-            for (String linea : reprobadas) {
-                sb.append("  - ").append(linea).append("\n");
+            Object[] lineas = reprobadas.aArreglo();
+            for (int i = 0; i < lineas.length; i++) {
+                sb.append("  - ").append(lineas[i]).append("\n");
             }
             sb.append("Total reprobadas: ").append(reprobadas.getTamano());
         }

@@ -4,7 +4,7 @@ import estructuras.ListaEnlazada;
 
 /** Guarda el resultado de procesar un lote: una línea por solicitud y los totales. */
 public class ResumenBatch {
-    private final ListaEnlazada<String> detalle = new ListaEnlazada<>();
+    private final ListaEnlazada detalle = new ListaEnlazada();   // líneas de texto (String)
     private int exitosas;
     private int enEspera;
     private int fallidas;
@@ -19,8 +19,9 @@ public class ResumenBatch {
 
     public void mostrar() {
         System.out.println("Procesando cola...");
-        for (String linea : detalle) {
-            System.out.println(linea);
+        Object[] lineas = detalle.aArreglo();
+        for (int i = 0; i < lineas.length; i++) {
+            System.out.println(lineas[i]);
         }
         System.out.println("=== RESUMEN ===");
         System.out.println("Exitosas: " + exitosas);

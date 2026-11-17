@@ -4,18 +4,20 @@ package estructuras;
  * Pieza básica de las estructuras enlazadas: guarda un dato
  * y una referencia al siguiente nodo.
  *
- * @param <T> tipo del dato que guarda
+ * El dato es de tipo Object, así que un nodo puede guardar cualquier clase
+ * (textos, estudiantes, operaciones...). Al sacarlo de la estructura se
+ * convierte (cast) al tipo que corresponda.
  */
-public class Nodo<T> {
-    private T dato;
-    private Nodo<T> siguiente;
+public class Nodo {
+    private Object dato;
+    private Nodo siguiente;
 
-    public Nodo(T dato) {
+    public Nodo(Object dato) {
         this.dato = dato;
         this.siguiente = null;
     }
 
-    public T getDato() { return dato; }
-    public Nodo<T> getSiguiente() { return siguiente; }
-    public void setSiguiente(Nodo<T> siguiente) { this.siguiente = siguiente; }
+    public Object getDato() { return dato; }
+    public Nodo getSiguiente() { return siguiente; }
+    public void setSiguiente(Nodo siguiente) { this.siguiente = siguiente; }
 }

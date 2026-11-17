@@ -1,40 +1,35 @@
 package estructuras;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-
 /**
  * Pila (LIFO: el último en entrar es el primero en salir) implementada
  * manualmente con nodos enlazados.
  * Se usa para deshacer/rehacer y para la navegación entre reportes.
- *
- * @param <T> tipo de los elementos
  */
-public class Pila<T> implements Iterable<T> {
-    private Nodo<T> cima;
+public class Pila {
+    private Nodo cima;
     private int tamano;
 
     /** Pone un elemento encima de la pila. */
-    public void apilar(T dato) {
-        Nodo<T> nuevo = new Nodo<>(dato);
+    public void apilar(Object dato) {
+        Nodo nuevo = new Nodo(dato);
         nuevo.setSiguiente(cima);   // el nuevo apunta a la antigua cima
         cima = nuevo;               // y pasa a ser la nueva cima
         tamano++;
     }
 
     /** Quita y devuelve el elemento de la cima. */
-    public T desapilar() {
+    public Object desapilar() {
         if (estaVacia()) {
             throw new IllegalStateException("La pila está vacía");
         }
-        T dato = cima.getDato();
+        Object dato = cima.getDato();
         cima = cima.getSiguiente();
         tamano--;
         return dato;
     }
 
     /** Devuelve el elemento de la cima sin quitarlo. */
-    public T verCima() {
+    public Object verCima() {
         if (estaVacia()) {
             throw new IllegalStateException("La pila está vacía");
         }
@@ -47,28 +42,20 @@ public class Pila<T> implements Iterable<T> {
         tamano = 0;
     }
 
+    /** Copia los elementos a un arreglo nativo, desde la cima hasta la base. */
+    public Object[] aArreglo() {
+        Object[] copia = new Object[tamano];
+        Nodo actual = cima;
+        int i = 0;
+        while (actual != null) {
+            copia[i] = actual.getDato();
+            i++;
+            actual = actual.getSiguiente();
+        }
+        return copia;
+    }
+
     public boolean estaVacia() { return cima == null; }
 
     public int getTamano() { return tamano; }
-
-    /** Recorre la pila desde la cima hasta la base. */
-    @Override
-    public Iterator<T> iterator() {
-        return new Iterator<T>() {
-            private Nodo<T> actual = cima;
-
-            @Override
-            public boolean hasNext() { return actual != null; }
-
-            @Override
-            public T next() {
-                if (actual == null) {
-                    throw new NoSuchElementException();
-                }
-                T dato = actual.getDato();
-                actual = actual.getSiguiente();
-                return dato;
-            }
-        };
-    }
 }

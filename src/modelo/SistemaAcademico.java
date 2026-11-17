@@ -1,9 +1,9 @@
 package modelo;
 
+import estructuras.Cola;
 import estructuras.GrafoEdificios;
 import estructuras.Pila;
 import excepciones.*;
-import estructuras.Cola;
 
 import java.util.Arrays;
 import java.util.Collection;
@@ -27,9 +27,9 @@ public class SistemaAcademico {
     private int cantidadFacultades;
     private final GrafoEdificios grafo = new GrafoEdificios();
 
-    private final Pila<Operacion> pilaDeshacer = new Pila<>();
-    private final Pila<Operacion> pilaRehacer = new Pila<>();
-    private final NavegadorReportes navegador = new NavegadorReportes();   // <-- CAMBIO 1
+    private final Pila pilaDeshacer = new Pila();   // guarda objetos Operacion
+    private final Pila pilaRehacer = new Pila();    // guarda objetos Operacion
+    private final NavegadorReportes navegador = new NavegadorReportes();
 
     // ===================== ESTUDIANTES =====================
 
@@ -190,7 +190,7 @@ public class SistemaAcademico {
         return mensaje;
     }
 
-        /** Libera el horario de una materia (deshacible). */
+    /** Libera el horario de una materia (deshacible). */
     public String liberarHorario(String codigoMateria)
             throws MateriaNoEncontradaException, HorarioConflictivoException {
         Materia m = buscarMateria(codigoMateria);
@@ -220,7 +220,7 @@ public class SistemaAcademico {
 
     public GrafoEdificios getGrafo() { return grafo; }
 
-    // ===================== REPORTES =====================   <-- CAMBIO 2
+    // ===================== REPORTES =====================
 
     /** Genera el reporte completo y lo registra en el navegador. */
     public String verReporteAcademico(String idEstudiante) throws EstudianteNoEncontradoException {
@@ -240,19 +240,20 @@ public class SistemaAcademico {
 
     public NavegadorReportes getNavegador() { return navegador; }
 
-        // ===================== PROCESAMIENTO POR LOTES =====================
+    // ===================== PROCESAMIENTO POR LOTES =====================
 
     /**
      * Procesa la cola de solicitudes en orden (FIFO), intentando inscribir a cada estudiante.
      * Cada fallo se atiende y se anota con su motivo, sin detener el resto del lote.
+     * La cola guarda objetos SolicitudInscripcion.
      */
-    public ResumenBatch procesarBatch(Cola<SolicitudInscripcion> cola) {
+    public ResumenBatch procesarBatch(Cola cola) {
         ResumenBatch resumen = new ResumenBatch();
         int total = cola.getTamano();
         int numero = 0;
 
         while (!cola.estaVacia()) {
-            SolicitudInscripcion s = cola.desencolar();
+            SolicitudInscripcion s = (SolicitudInscripcion) cola.desencolar();   // cast: la cola guarda Object
             numero++;
             String prefijo = "[" + numero + "/" + total + "] " + s.getIdEstudiante()
                     + " -> " + s.getCodigoMateria() + " -> ";
@@ -282,7 +283,7 @@ public class SistemaAcademico {
         if (pilaDeshacer.estaVacia()) {
             throw new PilaDeshacerVaciaException("No hay operaciones para deshacer");
         }
-        Operacion op = pilaDeshacer.desapilar();
+        Operacion op = (Operacion) pilaDeshacer.desapilar();   // cast: la pila guarda Object
         try {
             String mensaje = op.deshacer();
             pilaRehacer.apilar(op);
@@ -297,7 +298,7 @@ public class SistemaAcademico {
         if (pilaRehacer.estaVacia()) {
             throw new PilaRehacerVaciaException("No hay operaciones para rehacer");
         }
-        Operacion op = pilaRehacer.desapilar();
+        Operacion op = (Operacion) pilaRehacer.desapilar();
         try {
             String mensaje = op.ejecutar();
             pilaDeshacer.apilar(op);

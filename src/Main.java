@@ -362,7 +362,7 @@ public class Main {
             ruta = "datos/inscripciones.csv";
         }
         System.out.println("Archivo: " + ruta);
-        Cola<SolicitudInscripcion> cola = LectorCSV.leer(ruta);
+        Cola cola = LectorCSV.leer(ruta);
         System.out.println("Se encolaron " + cola.getTamano() + " solicitudes.");
         ResumenBatch resumen = sistema.procesarBatch(cola);
         resumen.mostrar();
@@ -471,14 +471,15 @@ public class Main {
 
     private static void verHistorialMaterias() throws EstudianteNoEncontradoException {
         Estudiante e = sistema.buscarEstudiante(ConsolaUtil.leerTexto("ID del estudiante: "));
-        ListaEnlazada<String> historial = e.getHistorialMaterias();
+        ListaEnlazada historial = e.getHistorialMaterias();
         System.out.println("Historial de materias cursadas de " + e.getNombre() + ":");
         if (historial.estaVacia()) {
             System.out.println("  (sin materias cursadas)");
             return;
         }
-        for (String codigo : historial) {
-            System.out.println("  - " + codigo);
+        Object[] codigos = historial.aArreglo();
+        for (int i = 0; i < codigos.length; i++) {
+            System.out.println("  - " + codigos[i]);
         }
     }
 

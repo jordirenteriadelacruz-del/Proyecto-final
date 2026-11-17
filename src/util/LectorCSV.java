@@ -17,13 +17,13 @@ public final class LectorCSV {
     private LectorCSV() { }   // clase de utilidad: no se instancia
 
     /**
-     * Lee todo el archivo y devuelve la cola de solicitudes en el orden del archivo.
+     * Lee todo el archivo y devuelve una cola de SolicitudInscripcion en el orden del archivo.
      * Se ignoran las líneas vacías, las que empiezan con # y el encabezado.
      *
      * @throws ArchivoInvalidoException si no existe, no se puede leer, está vacío
      *                                  o alguna línea no tiene el formato correcto
      */
-    public static Cola<SolicitudInscripcion> leer(String ruta) throws ArchivoInvalidoException {
+    public static Cola leer(String ruta) throws ArchivoInvalidoException {
         if (ruta == null || ruta.trim().isEmpty()) {
             throw new ArchivoInvalidoException("Debe indicar la ruta del archivo");
         }
@@ -32,7 +32,7 @@ public final class LectorCSV {
             throw new ArchivoInvalidoException("El archivo no existe: " + ruta);
         }
 
-        Cola<SolicitudInscripcion> cola = new Cola<>();
+        Cola cola = new Cola();
         try (BufferedReader lector = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             String linea;
             int numeroLinea = 0;

@@ -5,10 +5,11 @@ import estructuras.Pila;
 /**
  * Navegación entre reportes con dos pilas, como el atrás/adelante de un navegador.
  * atras guarda los reportes anteriores; adelante, los que se dejaron al retroceder.
+ * Las dos pilas guardan textos (String).
  */
 public class NavegadorReportes {
-    private final Pila<String> atras = new Pila<>();
-    private final Pila<String> adelante = new Pila<>();
+    private final Pila atras = new Pila();
+    private final Pila adelante = new Pila();
     private String actual;
 
     /** Se llama cada vez que se genera un reporte nuevo. */
@@ -32,7 +33,7 @@ public class NavegadorReportes {
             throw new IllegalStateException("No hay reportes anteriores");
         }
         adelante.apilar(actual);
-        actual = atras.desapilar();
+        actual = (String) atras.desapilar();   // la pila guarda Object: se convierte a String
         return actual;
     }
 
@@ -42,7 +43,7 @@ public class NavegadorReportes {
             throw new IllegalStateException("No hay reportes siguientes");
         }
         atras.apilar(actual);
-        actual = adelante.desapilar();
+        actual = (String) adelante.desapilar();
         return actual;
     }
 }

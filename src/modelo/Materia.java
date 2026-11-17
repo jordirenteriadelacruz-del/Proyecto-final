@@ -16,9 +16,9 @@ public class Materia {
     private final int cuposMaximos;
     private final int creditos;
 
-    private final ListaEnlazada<String> prerequisitos = new ListaEnlazada<>();
-    private final ListaEnlazada<Estudiante> inscritos = new ListaEnlazada<>();
-    private final Cola<Estudiante> colaEspera = new Cola<>();
+    private final ListaEnlazada prerequisitos = new ListaEnlazada();   // códigos (String)
+    private final ListaEnlazada inscritos = new ListaEnlazada();       // objetos Estudiante
+    private final Cola colaEspera = new Cola();                        // objetos Estudiante
 
     // Horario asignado (opcional)
     private Aula aula;
@@ -63,7 +63,9 @@ public class Materia {
 
     /** Lanza excepción si el estudiante no aprobó TODOS los pre-requisitos. */
     public void verificarPrerequisitos(Estudiante estudiante) throws PreRequisitoNoAprobadoException {
-        for (String p : prerequisitos) {
+        Object[] lista = prerequisitos.aArreglo();
+        for (int i = 0; i < lista.length; i++) {
+            String p = (String) lista[i];   // la lista guarda Object: se convierte a String
             if (!estudiante.aprobo(p)) {
                 throw new PreRequisitoNoAprobadoException(estudiante.getNombre()
                         + " no ha aprobado el pre-requisito " + p + " de " + codigo);
@@ -77,8 +79,9 @@ public class Materia {
             return;
         }
         System.out.println("Pre-requisitos de " + codigo + " - " + nombre + ":");
-        for (String p : prerequisitos) {
-            System.out.println("  - " + p);
+        Object[] lista = prerequisitos.aArreglo();
+        for (int i = 0; i < lista.length; i++) {
+            System.out.println("  - " + lista[i]);
         }
     }
 
@@ -116,7 +119,7 @@ public class Materia {
         if (colaEspera.estaVacia()) {
             throw new ColaDeEsperaVaciaException("No hay estudiantes en espera para " + codigo);
         }
-        return colaEspera.desencolar();
+        return (Estudiante) colaEspera.desencolar();   // la cola guarda Object: se convierte a Estudiante
     }
 
     public void mostrarColaEspera() {
@@ -125,15 +128,15 @@ public class Materia {
             System.out.println("La cola de espera esta vacia.");
             return;
         }
-        int posicion = 1;
-        for (Estudiante e : colaEspera) {
-            System.out.println("Posicion " + posicion + ": " + e.getNombre());
-            posicion++;
+        Object[] enEspera = colaEspera.aArreglo();
+        for (int i = 0; i < enEspera.length; i++) {
+            Estudiante e = (Estudiante) enEspera[i];
+            System.out.println("Posicion " + (i + 1) + ": " + e.getNombre());
         }
         System.out.println("Total en espera: " + colaEspera.getTamano());
     }
 
-        /**
+    /**
      * Libera el cupo de un estudiante inscrito y, si hay cola de espera,
      * se lo asigna automáticamente al primero.
      *
