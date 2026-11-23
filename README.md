@@ -2,7 +2,7 @@
 
 Proyecto Final de **Programación III (Estructuras de Datos)**
 Docente: Ing. Jhon Haide Cano Beltran MSc.
-**Autor:** [escribe tu nombre aquí]
+**Autor:** Jordy renteria de la cruz
 
 Sistema de consola en **Java 17** para administrar estudiantes, materias (con pre-requisitos y cola de espera), horarios de aulas, rutas entre edificios del campus, notas y reportes académicos, con deshacer/rehacer y procesamiento masivo de inscripciones desde un archivo CSV. Los datos viven en memoria.
 
